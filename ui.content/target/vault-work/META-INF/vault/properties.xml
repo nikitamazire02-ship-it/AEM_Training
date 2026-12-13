@@ -5,7 +5,7 @@
 <entry key="allowIndexDefinitions">false</entry>
 <entry key="acHandling">merge</entry>
 <entry key="dependencies-locations">com.myproject:myproject.ui.apps:1.0.0-SNAPSHOT=maven:com.myproject:myproject.ui.apps:1.0.0-SNAPSHOT:zip</entry>
-<entry key="created">2026-11-02T15:17:09.594Z</entry>
+<entry key="created">2026-12-13T13:46:09.185Z</entry>
 <entry key="groupId">com.myproject</entry>
 <entry key="description">UI content package for My Project</entry>
 <entry key="version">1.0.0-SNAPSHOT</entry>

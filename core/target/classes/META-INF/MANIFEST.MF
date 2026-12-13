@@ -14,16 +14,16 @@ Export-Package: com.myproject.core.filters;version="1.0";uses:="javax.
  ore.servlets;version="1.0";uses:="javax.servlet,org.apache.sling.api,
  org.apache.sling.api.servlets"
 Import-Package: javax.annotation;version="0.0.0",com.day.cq.wcm.api;ve
- rsion="[1.27,2)",com.myproject.core.filters;version="[1.0,2)",com.myp
- roject.core.listeners;version="[1.0,2)",com.myproject.core.schedulers
- ;version="[1.0,2)",com.myproject.core.servlets;version="[1.0,2)",java
- x.servlet;version="[3.1,4)",org.apache.sling.api;version="[2.3,3)",or
- g.apache.sling.api.request;version="[2.4,3)",org.apache.sling.api.res
- ource;version="[2.11,3)",org.apache.sling.api.resource.observation;ve
- rsion="[1.2,2)",org.apache.sling.api.servlets;version="[2.2,3)",org.a
- pache.sling.models.annotations;version="[1.5,2)",org.apache.sling.mod
- els.annotations.injectorspecific;version="[1.1,2)",org.slf4j;version=
- "[1.7,2)"
+ rsion="[1.27,2)",com.google.gson;version="[2.8,3)",com.myproject.core
+ .filters;version="[1.0,2)",com.myproject.core.listeners;version="[1.0
+ ,2)",com.myproject.core.schedulers;version="[1.0,2)",com.myproject.co
+ re.servlets;version="[1.0,2)",javax.servlet;version="[3.1,4)",org.apa
+ che.sling.api;version="[2.3,3)",org.apache.sling.api.request;version=
+ "[2.4,3)",org.apache.sling.api.resource;version="[2.11,3)",org.apache
+ .sling.api.resource.observation;version="[1.2,2)",org.apache.sling.ap
+ i.servlets;version="[2.2,3)",org.apache.sling.models.annotations;vers
+ ion="[1.5,2)",org.apache.sling.models.annotations.injectorspecific;ve
+ rsion="[1.1,2)",org.slf4j;version="[1.7,2)"
 Provide-Capability: osgi.service;objectClass:List<String>="java.lang.R
  unnable",osgi.service;objectClass:List<String>="javax.servlet.Filter"
  ;uses:="javax.servlet",osgi.service;objectClass:List<String>="javax.s
@@ -36,6 +36,7 @@ Require-Capability: osgi.extender;filter:="(&(osgi.extender=osgi.compo
 Service-Component: OSGI-INF/com.myproject.core.filters.LoggingFilter.x
  ml,OSGI-INF/com.myproject.core.listeners.SimpleResourceListener.xml,O
  SGI-INF/com.myproject.core.schedulers.SimpleScheduledTask.xml,OSGI-IN
- F/com.myproject.core.servlets.SimpleServlet.xml
+ F/com.myproject.core.servlets.SimpleServlet.xml,OSGI-INF/com.myprojec
+ t.core.servlets.SubmitRecordsServlet.xml
 Sling-Model-Classes: com.myproject.core.models.HelloWorldModel
 

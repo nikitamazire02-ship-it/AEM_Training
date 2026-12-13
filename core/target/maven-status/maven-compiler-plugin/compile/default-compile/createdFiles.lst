@@ -4,6 +4,7 @@ com\myproject\core\servlets\package-info.class
 com\myproject\core\filters\package-info.class
 com\myproject\core\models\HelloWorldModel.class
 com\myproject\core\schedulers\package-info.class
+com\myproject\core\servlets\SubmitRecordsServlet.class
 com\myproject\core\listeners\package-info.class
 com\myproject\core\models\package-info.class
 com\myproject\core\listeners\SimpleResourceListener.class

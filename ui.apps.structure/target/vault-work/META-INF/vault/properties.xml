@@ -4,7 +4,7 @@
 <comment>My Project - Repository Structure Package</comment>
 <entry key="cloudManagerTarget">none</entry>
 <entry key="allowIndexDefinitions">false</entry>
-<entry key="created">2026-11-02T15:17:09.039Z</entry>
+<entry key="created">2026-12-13T13:46:08.601Z</entry>
 <entry key="groupId">com.myproject</entry>
 <entry key="name">myproject.ui.apps.structure</entry>
 <entry key="description">Empty package that defines the structure of the Adobe Experience Manager repository the Code packages in this project deploy into.
