@@ -1,0 +1,4 @@
+com\myproject\it\tests\PublishPageValidationIT.class
+com\myproject\it\tests\HtmlUnitClient.class
+com\myproject\it\tests\CreatePageIT.class
+com\myproject\it\tests\GetPageIT.class

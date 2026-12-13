@@ -1,0 +1,15 @@
+Manifest-Version: 1.0
+Created-By: Apache Jackrabbit FileVault - Package Maven Plugin 1.1.6
+Build-Jdk-Spec: 21
+Implementation-Title: My Project - UI content
+Implementation-Version: 1.0.0-SNAPSHOT
+Content-Package-Type: content
+Content-Package-Id: com.myproject:myproject.ui.content:1.0.0-SNAPSHOT
+Content-Package-Description: UI content package for My Project
+Content-Package-Dependencies: com.myproject:myproject.ui.apps:1.0.0-SNAP
+ SHOT
+Content-Package-Dependencies-Locations: com.myproject:myproject.ui.apps:
+ 1.0.0-SNAPSHOT=maven:com.myproject:myproject.ui.apps:1.0.0-SNAPSHOT:zip
+Content-Package-Roots: /conf/myproject,/content/dam/myproject/asset.jpg,
+ /content/experience-fragments/myproject,/content/myproject
+

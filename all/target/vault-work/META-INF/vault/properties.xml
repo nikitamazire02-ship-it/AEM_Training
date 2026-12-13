@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+<comment>My Project - All</comment>
+<entry key="allowIndexDefinitions">false</entry>
+<entry key="created">2026-11-02T15:17:05.479Z</entry>
+<entry key="groupId">com.myproject</entry>
+<entry key="name">myproject.all</entry>
+<entry key="description">All content package for My Project</entry>
+<entry key="artifactId">myproject.all</entry>
+<entry key="version">1.0.0-SNAPSHOT</entry>
+<entry key="packageType">container</entry>
+<entry key="requiresRoot">false</entry>
+<entry key="group">com.myproject</entry>
+</properties>
