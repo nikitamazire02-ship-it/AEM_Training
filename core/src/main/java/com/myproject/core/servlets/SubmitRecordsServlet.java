@@ -1,66 +1,63 @@
 package com.myproject.core.servlets;
 
-import java.io.IOException;
-
-import javax.servlet.Servlet;
-import javax.servlet.ServletException;
-
+import com.google.gson.JsonObject;
 import org.apache.sling.api.SlingHttpServletRequest;
 import org.apache.sling.api.SlingHttpServletResponse;
+import org.apache.sling.api.resource.Resource;
+import org.apache.sling.api.resource.ResourceResolver;
+import org.apache.sling.api.resource.ResourceUtil;
+import org.apache.sling.api.servlets.HttpConstants;
 import org.apache.sling.api.servlets.SlingAllMethodsServlet;
+import org.apache.sling.servlets.annotations.SlingServletPaths;
 import org.osgi.service.component.annotations.Component;
 
-import com.google.gson.JsonObject;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import javax.servlet.Servlet;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 
-@Component(
-    service = Servlet.class,
-    property = {
-        "sling.servlet.paths=/bin/submitStudentRecord",
-        "sling.servlet.methods=POST"
-    }
-)
-public class SubmitRecordsServlet
-        extends SlingAllMethodsServlet {
-
-    private static final long serialVersionUID = 1L;
-    private static final Logger LOG = LoggerFactory.getLogger(SubmitRecordsServlet.class);
-
+@Component(service = Servlet.class)
+@SlingServletPaths("/bin/submitStudentRecord")
+public class SubmitRecordsServlet extends SlingAllMethodsServlet {
 
     @Override
-    protected void doPost(
-            SlingHttpServletRequest request,
-            SlingHttpServletResponse response)
-            throws ServletException, IOException {
+    protected void doPost(SlingHttpServletRequest request, SlingHttpServletResponse response) throws IOException {
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
 
+        String pagePath = request.getParameter("pagePath");
         String fullName = request.getParameter("fullName");
         String email = request.getParameter("email");
         String rollNumber = request.getParameter("rollNumber");
         String dob = request.getParameter("dob");
         String course = request.getParameter("course");
-        
-        
-        LOG.info("fullName...."+fullName);
-        LOG.info("course...."+course);
-
-        response.setContentType("application/json");
-        response.setCharacterEncoding("UTF-8");
 
         JsonObject json = new JsonObject();
+        ResourceResolver resolver = request.getResourceResolver();
 
-        if (fullName == null || fullName.trim().isEmpty()) {
+        try {
+            // Target <pagePath>/jcr:content/students
+            String studentsContainerPath = pagePath + "/jcr:content/students";
+            Resource studentsFolder = ResourceUtil.getOrCreateResource(
+                resolver,
+                studentsContainerPath,
+                "nt:unstructured",
+                "nt:unstructured",
+                true
+            );
 
-            response.setStatus(400);
+            // Create a unique node per student record
+            String nodeName = "student_" + System.currentTimeMillis();
+            Map<String, Object> props = new HashMap<>();
+            props.put("jcr:primaryType", "nt:unstructured");
+            props.put("fullName", fullName);
+            props.put("email", email);
+            props.put("rollNumber", rollNumber);
+            props.put("dob", dob);
+            props.put("course", course);
 
-            json.addProperty("success", false);
-            json.addProperty("message", "Full name is required");
-
-        } else {
-
-            // Add business logic and JCR persistence here
-
-            response.setStatus(200);
+            resolver.create(studentsFolder, nodeName, props);
+            resolver.commit();
 
             json.addProperty("success", true);
             json.addProperty("message", "Student data received");
@@ -69,9 +66,11 @@ public class SubmitRecordsServlet
             json.addProperty("rollNumber", rollNumber);
             json.addProperty("dob", dob);
             json.addProperty("course", course);
+        } catch (Exception e) {
+            response.setStatus(SlingHttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            json.addProperty("success", false);
+            json.addProperty("message", e.getMessage());
         }
-        LOG.info("fullName....2.."+fullName);
-        LOG.info("course....2..."+course);
 
         response.getWriter().write(json.toString());
     }

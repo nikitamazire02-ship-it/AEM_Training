@@ -4,7 +4,7 @@
 <comment>My Project - UI apps</comment>
 <entry key="allowIndexDefinitions">false</entry>
 <entry key="dependencies-locations">adobe/cq60:core.wcm.components.content:2.8.0=maven:com.adobe.cq:core.wcm.components.content:2.8.0:zip,adobe/cq60:core.wcm.components.config:2.8.0=maven:com.adobe.cq:core.wcm.components.config:2.8.0:zip</entry>
-<entry key="created">2026-12-13T13:46:07.591Z</entry>
+<entry key="created">2026-12-13T14:52:32.996Z</entry>
 <entry key="groupId">com.myproject</entry>
 <entry key="description">UI apps package for My Project</entry>
 <entry key="version">1.0.0-SNAPSHOT</entry>

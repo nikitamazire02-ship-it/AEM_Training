@@ -1,0 +1,15 @@
+<sly data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html"
+     data-sly-call="${clientlib.all @ categories='demo.category'}"/>
+
+<h1 data-sly-test="${pageProperties.jcr:title}">${pageProperties.jcr:title}</h1>
+"${pageProperties.jcr:title}"
+hi...
+
+
+<form id="userForm">
+
+    <input type="text" name="name" value="Nikita">
+
+    <button type="submit">Submit</button>
+
+</form>
